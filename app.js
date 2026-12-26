@@ -138,7 +138,7 @@ function nextKeys(all){var n={};COURTS.forEach(function(c){for(var i=0;i<all.len
 
 /* ---------- トップ ---------- */
 function hero(){
-  return '<section class="hero mk"><img class="poster" src="img/top.webp" alt="参河椿杯2026 DODGEBALL TOURNAMENT U-15 / S-1 / O-35" width="900" height="1274"><div class="hero-bar">'+countChip()+'<button type="button" class="btn share" data-share>'+ICON.share+'このページをシェア</button></div></section>';
+  return '<section class="hero mk"><img class="poster" src="img/top.webp" alt="参河椿杯2026" width="1054" height="402"><div class="hero-bar"><span class="mk-date">2026.12.26 SAT ｜ U-15・S-1・O-35</span>'+countChip()+'<button type="button" class="btn share" data-share>'+ICON.share+'このページをシェア</button></div></section>';
 }
 function champCard(C,d){var F=C.FIN[d];
   var sp='';for(var i=0;i<8;i++)sp+='<i style="left:'+(6+i*12)+'%;top:'+(i%2?16:72)+'%;animation-delay:-'+(i*.37).toFixed(2)+'s"></i>';

@@ -838,3 +838,12 @@ table.mxt td span.o,table.mxt td span.x,table.mxt td span.d{font-size:11px!impor
 .n1,.lnm,table.mxt td.name{word-break:normal!important;overflow-wrap:anywhere}
 table.mxt td.name .lnm{font-size:9.5px!important;letter-spacing:-.03em}
 table.mxt td.name .no{font-size:9px!important;margin-right:1px!important}
+/* 和紙の背景（ライト） */
+:root[data-theme="light"] body{background:url(img/bg.webp) center top/100% auto repeat-y,#F5EFE3!important}
+:root[data-theme="light"] #vbg{opacity:0!important}
+:root[data-theme="light"] #veil{background:linear-gradient(180deg,rgba(245,239,227,.15),rgba(245,239,227,.55))!important}
+.hero.mk .poster{aspect-ratio:1054/402!important;border-radius:14px;border:1px solid rgba(201,162,75,.5);box-shadow:0 8px 22px rgba(80,50,30,.18)}
+.hero.mk .hero-bar{margin:8px 0 2px}
+.mk-date{width:100%;text-align:center;font-weight:800;font-size:12.5px;letter-spacing:.08em;color:var(--muted)}
+:root[data-theme="light"] .card,:root[data-theme="light"] .champ,:root[data-theme="light"] .vh{background:rgba(255,252,245,.9)}
+:root[data-theme="light"] header.top{background:linear-gradient(100deg,rgba(60,30,24,.92),rgba(160,20,40,.9) 60%,rgba(200,16,46,.9))!important}
