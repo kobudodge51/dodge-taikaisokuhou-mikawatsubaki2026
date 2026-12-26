@@ -868,3 +868,9 @@ table.mxt td.name .no{font-size:9px!important;margin-right:1px!important}
 #intro.p-poster .i-date{white-space:nowrap}
 #intro.p-poster .i-date b{font-size:clamp(20px,5.6vw,34px)}
 #intro.p-poster .i-date span{font-size:11px;letter-spacing:.22em}
+.hero.mk .mk-title{margin:6px auto 0;padding:10px 8px 0;max-width:560px}
+.hero.mk .mk-title img{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 6px rgba(255,250,240,.9))}
+:root[data-theme="dark"] .hero.mk .mk-title img{filter:drop-shadow(0 0 1px rgba(255,255,255,.9)) drop-shadow(0 0 10px rgba(255,240,220,.35))}
+.hero.mk .mk-title .tl-d{display:none}
+:root[data-theme="dark"] .hero.mk .mk-title .tl-l{display:none}
+:root[data-theme="dark"] .hero.mk .mk-title .tl-d{display:block;filter:drop-shadow(0 3px 10px rgba(0,0,0,.6))}
