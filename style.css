@@ -1,27 +1,27 @@
 /* 第13回全日本女子総合ドッジボール選手権 速報 — サンセットオレンジ × ジャパンブルー */
 :root{
   color-scheme:dark;
-  --or:#F15A24;--or2:#FF8A3D;--or3:#FFB27A;--bl:#1C3F94;--bl2:#2F63D6;--bl3:#7FA6FF;--navy:#0B1E4E;--navy2:#06122F;
-  --bg:#050C24;--ink:#F3F6FF;--muted:#A9B6D8;--line:rgba(140,165,230,.22);
-  --surface:rgba(13,26,64,.86);--surface2:rgba(22,40,92,.86);--solid:#0F1F4D;
-  --d1:#F15A24;--s1:#2F63D6;--d1s:rgba(241,90,36,.14);--s1s:rgba(47,99,214,.18);
-  --win:#FF8A3D;--path-win:#FF7A2F;--path-lose:#3A4C80;--path-none:#3A4C80;
+  --or:#C8102E;--or2:#E8384F;--or3:#FFB3BC;--bl:#2A2522;--bl2:#4A423C;--bl3:#C9A24B;--navy:#1A1210;--navy2:#0E0908;
+  --bg:#120C0B;--ink:#F7F0E6;--muted:#C2B3A2;--line:rgba(201,162,75,.22);
+  --surface:rgba(30,20,18,.88);--surface2:rgba(44,30,26,.88);--solid:#211614;
+  --d1:#C8102E;--s1:#4A423C;--d1s:rgba(200,16,46,.16);--s1s:rgba(201,162,75,.14);
+  --win:#E8B54A;--path-win:#E8384F;--path-lose:#4A3A33;--path-none:#4A3A33;
   --shadow:0 12px 30px rgba(0,0,0,.38);
   --font:"Hiragino Sans","Hiragino Kaku Gothic ProN","Meiryo UI","Meiryo","Yu Gothic UI",system-ui,sans-serif;
   --head:"Hiragino Sans","Hiragino Kaku Gothic ProN","Meiryo UI","Meiryo","Yu Gothic UI",system-ui,sans-serif;--num:"Oswald","Dela Gothic One",sans-serif;
 }
 :root[data-theme="light"]{
   color-scheme:light;
-  --bg:#F4F7FD;--ink:#0E1A3D;--muted:#5A6A92;--line:rgba(28,63,148,.15);
-  --surface:rgba(255,255,255,.9);--surface2:rgba(240,245,255,.92);--solid:#FFFFFF;
-  --d1s:rgba(241,90,36,.09);--s1s:rgba(28,63,148,.08);--win:#D9480F;
-  --path-win:#F15A24;--path-lose:#C8D2EA;--path-none:#C8D2EA;
-  --shadow:0 10px 26px rgba(28,63,148,.12);
+  --bg:#F5EFE3;--ink:#1A1414;--muted:#6E5F55;--line:rgba(120,90,60,.2);
+  --surface:rgba(255,252,245,.92);--surface2:rgba(250,244,232,.95);--solid:#FFFDF8;
+  --d1s:rgba(200,16,46,.08);--s1s:rgba(201,162,75,.12);--win:#B8860B;
+  --path-win:#C8102E;--path-lose:#DCCFBF;--path-none:#DCCFBF;
+  --shadow:0 10px 26px rgba(80,50,30,.12);
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;font-family:var(--font);color:var(--ink);font-size:15px;line-height:1.55;min-height:100vh;padding-bottom:calc(78px + env(safe-area-inset-bottom,0px));
-  background:radial-gradient(70% 45% at 85% 5%,rgba(241,90,36,.35),transparent 70%),radial-gradient(70% 50% at 10% 90%,rgba(47,99,214,.35),transparent 70%),var(--bg)}
+  background:radial-gradient(70% 45% at 85% 5%,rgba(200,16,46,.30),transparent 70%),radial-gradient(70% 50% at 10% 90%,rgba(201,162,75,.22),transparent 70%),var(--bg)}
 :root[data-theme="light"] body{background:radial-gradient(70% 45% at 85% 5%,rgba(255,178,122,.45),transparent 70%),radial-gradient(70% 50% at 10% 90%,rgba(157,184,242,.5),transparent 70%),var(--bg)}
 #vbg{position:fixed;inset:0;z-index:-2;pointer-events:none}
 #veil{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(5,12,36,.10),rgba(5,12,36,.32))}
@@ -803,3 +803,38 @@ button.hlg:active{transform:scale(.94)}
 .mxt td.nog{background:repeating-linear-gradient(45deg,transparent 0 4px,rgba(127,127,127,.12) 4px 8px)}
 .mxt.n9 td,.mxt.n9 th,.mxt.n11 td,.mxt.n11 th{font-size:9.5px;padding:2px 1px}
 .mxt.n11 .lnm,.mxt.n9 .lnm{font-size:10px}
+
+/* 和紙×椿レッド×金×墨 */
+header.top{background:linear-gradient(100deg,rgba(20,14,12,.94),rgba(60,14,20,.92) 55%,rgba(200,16,46,.92))!important}
+header.top::after{background:linear-gradient(90deg,#C9A24B,#F2D88A 50%,#C9A24B)!important}
+.bottomnav{background:rgba(18,12,11,.9)!important}
+:root[data-theme="light"] .bottomnav{background:rgba(255,252,245,.94)!important}
+.dv.S{background:linear-gradient(135deg,#4A423C,#1E1A17)!important}
+.dv.D{background:linear-gradient(135deg,#E8384F,#A50C25)!important}
+.champ.S .win{background:linear-gradient(135deg,#0E0B09,#2A2522 50%,#4A423C)!important;box-shadow:0 12px 26px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(232,181,74,.85)!important}
+.champ.D .win{background:linear-gradient(135deg,#3A0410,#A50C25 50%,#E8384F)!important;box-shadow:0 12px 26px rgba(200,16,46,.35),inset 0 0 0 1.5px rgba(232,181,74,.85)!important}
+.champ.O .win{background:linear-gradient(135deg,#061A12,#1F5A40 50%,#2E7D58)!important}
+:root{--gr:#1F5A40;--gr2:#2E7D58;--gr3:#8FD1AE}
+/* トップ：ポスター画像 */
+.hero.mk{padding:0!important;background:none!important;border:0!important;box-shadow:none!important;overflow:visible!important}
+.hero.mk::before,.hero.mk::after{display:none!important}
+.hero.mk .poster{display:block;width:100%;max-width:560px;margin:0 auto;border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.35);border:1px solid rgba(201,162,75,.45)}
+.hero.mk .hero-bar{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin:10px 0 4px}
+/* リーグ表：名前を切らない・縦を詰める */
+.n1,.lnm,table.mxt td.name{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;word-break:break-all;line-height:1.15!important}
+table.st td,table.st th{padding:2px 2px!important;line-height:1.15!important}
+table.st td{font-size:12.5px!important}
+table.st td.name{padding:2px 4px!important}
+.lnm{font-size:12px!important}.lnm.lg{font-size:11px!important}.lnm.xl{font-size:10px!important}
+table.st td.rk{font-size:13px!important}
+table.mxt th,table.mxt td{padding:1px 1px!important;line-height:1.1!important}
+table.mxt td.name{font-size:10px!important;padding-left:3px!important}
+table.mxt td.name .lnm{font-size:10px!important;font-weight:700}
+table.mxt td small,table.mxt td .pend{font-size:9px!important}
+table.mxt td span.o,table.mxt td span.x,table.mxt td span.d{font-size:11px!important}
+.lgc h3{margin:0 0 4px!important}
+.lgc .tbl-wrap+.tbl-wrap{margin-top:6px}
+.hero.mk .poster{height:auto!important;aspect-ratio:900/1274;object-fit:cover}
+.n1,.lnm,table.mxt td.name{word-break:normal!important;overflow-wrap:anywhere}
+table.mxt td.name .lnm{font-size:9.5px!important;letter-spacing:-.03em}
+table.mxt td.name .no{font-size:9px!important;margin-right:1px!important}

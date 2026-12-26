@@ -138,9 +138,7 @@ function nextKeys(all){var n={};COURTS.forEach(function(c){for(var i=0;i<all.len
 
 /* ---------- トップ ---------- */
 function hero(){
-  return '<section class="hero mk">'+sparks()+'<div class="hero-in"><p class="ed">MIKAWA TSUBAKI CUP 2026</p><h1 class="mkt">参河椿杯<span>2026</span></h1><p class="when"><b>2026.12.26</b> SAT<span>｜</span>U-15・S-1・O-35</p>'+countChip()+
-   '<div class="dvchips">'+DIVS.map(function(d){return '<span class="dv '+d+'">'+DIVN[d]+'</span>'}).join('')+'</div>'+
-   '<button type="button" class="btn share" data-share>'+ICON.share+'このページをシェア</button></div></section>';
+  return '<section class="hero mk"><img class="poster" src="img/top.webp" alt="参河椿杯2026 DODGEBALL TOURNAMENT U-15 / S-1 / O-35" width="900" height="1274"><div class="hero-bar">'+countChip()+'<button type="button" class="btn share" data-share>'+ICON.share+'このページをシェア</button></div></section>';
 }
 function champCard(C,d){var F=C.FIN[d];
   var sp='';for(var i=0;i<8;i++)sp+='<i style="left:'+(6+i*12)+'%;top:'+(i%2?16:72)+'%;animation-delay:-'+(i*.37).toFixed(2)+'s"></i>';
@@ -207,8 +205,8 @@ function viewLeague(C){
   LK[d].forEach(function(k){
     var arr=C.lg[k],ts=L[k].t,dn=C.ldone[k];
     h+='<div class="card lgc '+d+'"><h3><span class="lgk">'+k+'</span>ブロック'+(dn?'<span class="fix">確定</span>':'')+'</h3><div class="tbl-wrap"><table class="st"><colgroup><col style="width:30px"><col><col style="width:24px"><col style="width:24px"><col style="width:24px"><col style="width:34px"><col style="width:32px"><col style="width:34px"></colgroup><thead><tr><th>順位</th><th class="name">チーム</th><th>勝</th><th>分</th><th>負</th><th>勝点</th><th>内野</th><th>相手<br>内野</th></tr></thead><tbody>'+
-     arr.map(function(r){var on=r.p>0;return '<tr class="'+(dn&&r.rank<=4?'adv':'')+(dn&&r.wc?' wcr':'')+(pick===r.n?' hl':'')+'"><td class="rk'+(on&&r.rank===1?' rk1':'')+'">'+(on?r.rank:'–')+'</td><td class="name"><div class="n2">'+pfc(r.n)+(r.wc?'<span class="tag">WC</span>':'')+(r.tied?'<span class="tie">同点・本部判断</span>':'')+(isAdmin()&&r.tied?adjBtn(r.code):'')+'</div><div class="n1"><span class="lnm'+nmCls(r.n)+'">'+esc(r.n)+'</span></div></td><td>'+r.w+'</td><td>'+r.d+'</td><td>'+r.l+'</td><td><b>'+r.pts+'</b></td><td>'+r.inn+'</td><td>'+r.opp+'</td></tr>'}).join('')+'</tbody></table></div>';
-    h+='<div class="tbl-wrap"><table class="mxt n'+ts.length+'"><colgroup><col style="width:'+(ts.length>9?20:24)+'%">'+ts.map(function(){return '<col>'}).join('')+'</colgroup><thead><tr><th class="name">対戦</th>'+ts.map(function(_,i){return '<th>'+nums[i]+'</th>'}).join('')+'</tr></thead><tbody>'+
+     arr.map(function(r){var on=r.p>0;return '<tr class="'+(dn&&r.rank<=4?'adv':'')+(dn&&r.wc?' wcr':'')+(pick===r.n?' hl':'')+'"><td class="rk'+(on&&r.rank===1?' rk1':'')+'">'+(on?r.rank:'–')+'</td><td class="name"><div class="n2">'+pfc(r.n)+(r.wc?'<span class="tag">WC</span>':'')+(dn&&r.tied?'<span class="tie">同点・本部判断</span>':'')+(isAdmin()&&dn&&r.tied?adjBtn(r.code):'')+'</div><div class="n1"><span class="lnm'+nmCls(r.n)+'">'+esc(r.n)+'</span></div></td><td>'+r.w+'</td><td>'+r.d+'</td><td>'+r.l+'</td><td><b>'+r.pts+'</b></td><td>'+r.inn+'</td><td>'+r.opp+'</td></tr>'}).join('')+'</tbody></table></div>';
+    h+='<div class="tbl-wrap"><table class="mxt n'+ts.length+'"><colgroup><col style="width:'+(ts.length>9?24:28)+'%">'+ts.map(function(){return '<col>'}).join('')+'</colgroup><thead><tr><th class="name">対戦</th>'+ts.map(function(_,i){return '<th>'+nums[i]+'</th>'}).join('')+'</tr></thead><tbody>'+
      ts.map(function(a,i){var ca=k+(i+1);return '<tr><td class="name"><span class="no">'+nums[i]+'</span><span class="lnm'+nmCls(a)+'">'+esc(a)+'</span></td>'+ts.map(function(_,j){var cb=k+(j+1);if(i===j)return '<td class="diag"></td>';var v=C.h2h[ca+'|'+cb];
        if(!v){var m=PM.filter(function(x){return (x.ca===ca&&x.cb===cb)||(x.ca===cb&&x.cb===ca)})[0];return m?'<td><small class="pend">'+m.time+'</small></td>':'<td class="nog"></td>'}
        return '<td><span class="'+(v[0]>v[1]?'o':v[0]<v[1]?'x':'d')+'">'+(v[0]>v[1]?'〇':v[0]<v[1]?'×':'△')+'</span><small>'+v[0]+'-'+v[1]+'</small></td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div></div>';
