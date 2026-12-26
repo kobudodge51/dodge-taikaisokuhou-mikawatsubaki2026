@@ -874,3 +874,8 @@ table.mxt td.name .no{font-size:9px!important;margin-right:1px!important}
 .hero.mk .mk-title .tl-d{display:none}
 :root[data-theme="dark"] .hero.mk .mk-title .tl-l{display:none}
 :root[data-theme="dark"] .hero.mk .mk-title .tl-d{display:block;filter:drop-shadow(0 3px 10px rgba(0,0,0,.6))}
+.hlg.mk-logo{background:#000!important;overflow:hidden}
+.hlg.mk-logo img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.15)}
+.tt b.tt-logo{display:flex;align-items:center;gap:6px;line-height:1}
+.tt b.tt-logo img{height:24px;width:auto;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.tt b.tt-logo img{height:30px}
