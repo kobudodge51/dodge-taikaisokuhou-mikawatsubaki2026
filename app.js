@@ -466,8 +466,9 @@ var rzT=null,lastWide=null;window.addEventListener('resize',function(){clearTime
 /* ---------- 通信 ---------- */
 function stamp(){var d=new Date();lastSync=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')}
 function loadAll(){if(!sb)return Promise.resolve(false);
-  return Promise.all([sb.from(P+'_results').select('key,a,b,w,updated_at'),rpc(P+'_data',{})]).then(function(r){
-    if(r[0].error)throw r[0].error;var s={};(r[0].data||[]).forEach(function(x){s[x.key]=parseW({a:x.a,b:x.b,w:x.w})});state.scores=s;
+  var fj=(location.protocol.indexOf('http')===0?fetch('results.json?t='+Date.now(),{cache:'no-store'}).then(function(x){return x.ok?x.json():{}}).catch(function(){return {}}):Promise.resolve({}));
+  return Promise.all([sb.from(P+'_results').select('key,a,b,w,updated_at'),rpc(P+'_data',{}),fj]).then(function(r){
+    if(r[0].error)throw r[0].error;var s={},fr=r[2]||{};Object.keys(fr).forEach(function(k){var v=fr[k];if(v&&v.length>=2)s[k]=parseW({a:v[0],b:v[1],w:v[2]||null})});(r[0].data||[]).forEach(function(x){s[x.key]=parseW({a:x.a,b:x.b,w:x.w})});state.scores=s;
     var d=r[1]&&!r[1].error&&r[1].data||{};state.adj=d.adj||{};state.hide=!!d.hide;state.ig=d.ig||[];var dr=d.draw||{};
     if(loaded&&!Object.keys(state.draw).length&&Object.keys(dr).length&&!isAdmin())toast('🎉 決勝トーナメントの組み合わせが決まりました！');
     state.draw=dr;loaded=true;loadError='';stamp();if(tab!=='login'&&!(tab==='entry'&&Object.keys(drafts).length))render();return true;
@@ -547,6 +548,6 @@ else{
   var fresh=!ss(P+'-visited');sb.rpc(P+'_hit',{p_inc:fresh}).then(function(r){if(r&&!r.error&&r.data){if(fresh)ss(P+'-visited','1');VIS=r.data;render()}},function(){});
   loadAll();subscribe();
   document.addEventListener('visibilitychange',function(){if(!document.hidden)loadAll()});
-  setInterval(function(){if(!document.hidden)loadAll()},30000);
+  setInterval(function(){if(!document.hidden)loadAll()},20000);
 }
 })();
